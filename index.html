@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NU's BARKada+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ══════════════════════════════════════════════════════
+       AUTH GATE (shows before login)
+  ══════════════════════════════════════════════════════ -->
+  <div id="auth-gate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <img src="logo.png" alt="NU Logo" class="auth-logo-img" onerror="this.style.display='none'">
+        <span class="auth-logo-text">BARKada<span class="auth-plus">+</span></span>
+      </div>
+      <p class="auth-tagline">NU's Premier Study Group Platform</p>
+
+      <!-- Tab switcher -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login"    onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab"        id="tab-register" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="auth-login">
+        <div class="form-group">
+          <label>Student ID / Email</label>
+          <input type="text" id="login-id" placeholder="e.g. 2023-00001 or you@students.national-u.edu.ph" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" />
+        </div>
+        <button class="btn-primary full-width" onclick="doLogin()">Sign In →</button>
+        <p class="auth-switch-hint">Don't have an account? <a href="#" onclick="switchAuthTab('register')">Register now</a></p>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="auth-register" class="hidden">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="reg-firstname" placeholder="Dwight Steven" />
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="reg-lastname" placeholder="Fietas" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Student ID *</label>
+          <input type="text" id="reg-id" placeholder="2023-00001" />
+        </div>
+        <div class="form-group">
+          <label>NU Email *</label>
+          <input type="email" id="reg-email" placeholder="you@students.national-u.edu.ph" />
+        </div>
+        <div class="form-group">
+          <label>Program / Course *</label>
+          <select id="reg-program">
+            <option value="">— Select your program —</option>
+            <optgroup label="College of Computing and Information Technology">
+              <option value="BSIT">BS Information Technology</option>
+              <option value="BSCS">BS Computer Science</option>
+              <option value="BSIS">BS Information Systems</option>
+              <option value="BSEMC">BS Entertainment &amp; Multimedia Computing</option>
+            </optgroup>
+            <optgroup label="College of Engineering">
+              <option value="BSCE">BS Civil Engineering</option>
+              <option value="BSEE">BS Electrical Engineering</option>
+              <option value="BSME">BS Mechanical Engineering</option>
+              <option value="BSCpE">BS Computer Engineering</option>
+              <option value="BSECE">BS Electronics Engineering</option>
+              <option value="BSIE">BS Industrial Engineering</option>
+            </optgroup>
+            <optgroup label="College of Business &amp; Accountancy">
+              <option value="BSA">BS Accountancy</option>
+              <option value="BSBA">BS Business Administration</option>
+              <option value="BSM">BS Management</option>
+              <option value="BSMA">BS Management Accounting</option>
+            </optgroup>
+            <optgroup label="College of Tourism &amp; Hospitality Management">
+              <option value="BSTM">BS Tourism Management</option>
+              <option value="BSHM">BS Hospitality Management</option>
+            </optgroup>
+            <optgroup label="College of Health Sciences">
+              <option value="BSN">BS Nursing</option>
+              <option value="BSPT">BS Physical Therapy</option>
+              <option value="BSMT">BS Medical Technology</option>
+            </optgroup>
+            <optgroup label="College of Arts &amp; Sciences">
+              <option value="BAPS">BA Political Science</option>
+              <option value="BAComm">BA Communication</option>
+              <option value="BSPsych">BS Psychology</option>
+            </optgroup>
+            <optgroup label="College of Education">
+              <option value="BEED">Bachelor of Elementary Education</option>
+              <option value="BSED">Bachelor of Secondary Education</option>
+            </optgroup>
+            <optgroup label="College of Architecture &amp; Fine Arts">
+              <option value="BSArch">BS Architecture</option>
+              <option value="BSID">BS Interior Design</option>
+              <option value="BFA">Bachelor of Fine Arts</option>
+            </optgroup>
+            <optgroup label="College of Law">
+              <option value="JD">Juris Doctor</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Year Level *</label>
+            <select id="reg-year">
+              <option value="">Year</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+              <option>5th Year</option>
+              <option>Graduate</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Section</label>
+            <input type="text" id="reg-section" placeholder="e.g. IT-201" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" id="reg-password" placeholder="Min. 8 characters" />
+        </div>
+        <div class="form-group">
+          <label>Confirm Password *</label>
+          <input type="password" id="reg-confirm" placeholder="Re-type password" />
+        </div>
+        <button class="btn-primary full-width" onclick="doRegister()">Create Account →</button>
+        <p class="auth-switch-hint">Already have an account? <a href="#" onclick="switchAuthTab('login')">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       MAIN APP (hidden until logged in)
+  ══════════════════════════════════════════════════════ -->
+  <div id="app" class="hidden">
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+      <div class="nav-inner">
+        <div class="nav-logo">
+          <img src="logo.png" alt="NU Logo" class="nav-logo-img" onerror="this.style.display='none'">
+          BARKada+
+        </div>
+        <div class="nav-links">
+          <button class="nav-item active" data-page="home">Home</button>
+          <button class="nav-item" data-page="discover">Discover</button>
+          <button class="nav-item" data-page="mygroups">My Groups</button>
+          <button class="nav-item" data-page="sessions">Sessions</button>
+          <button class="nav-item" data-page="chat">Chat</button>
+        </div>
+        <div class="nav-user" id="nav-user-area">
+          <div class="nav-user-profile" onclick="setPage('dashboard')" title="View Dashboard">
+            <span class="nav-user-name" id="nav-display-name"></span>
+            <div class="nav-avatar" id="nav-avatar"></div>
+          </div>
+          <button class="btn-secondary small" onclick="doLogout()">Sign Out</button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main-content">
+
+      <!-- HOME -->
+      <div id="page-home" class="page active">
+        <div class="hero-wrapper">
+          <div class="hero">
+            <h1>Find Your <span class="accent">BARKada</span></h1>
+            <p>Learn together, succeed together.</p>
+            <div class="hero-buttons">
+              <button class="btn-primary" onclick="setPage('discover')">Discover Groups</button>
+              <button class="btn-secondary" onclick="openCreateGroup()">Create Group</button>
+            </div>
+          </div>
+        </div>
+        <div class="container" style="padding-top:28px;">
+          <div class="section-header" style="margin-top:36px;">
+            <h2>Featured Groups</h2>
+            <button class="btn-secondary small" onclick="setPage('discover')">View All</button>
+          </div>
+          <div class="groups-grid" id="featured-groups"></div>
+        </div>
+        <div class="container" style="padding-top:0;">
+          <div class="card next-session-card" id="next-session-banner"></div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="page-dashboard" class="page">
+        <div class="container" style="padding-top:40px;">
+          <div class="section-header">
+            <h2>Student Dashboard</h2>
+          </div>
+
+          <!-- Profile card -->
+          <div class="dashboard-profile card" id="dash-profile"></div>
+
+          <!-- Stats row -->
+          <div class="stats-grid" id="dash-stats"></div>
+
+          <!-- Program category card -->
+          <div class="card program-card" id="dash-program"></div>
+
+          <!-- Recent activity -->
+          <div class="section-header" style="margin-top:32px;">
+            <h3>Recent Activity</h3>
+          </div>
+          <div class="activity-list" id="dash-activity"></div>
+
+          <!-- My upcoming sessions -->
+          <div class="section-header" style="margin-top:32px;">
+            <h3>My Upcoming Sessions</h3>
+          </div>
+          <div id="dash-sessions-list"></div>
+        </div>
+      </div>
+
+      <!-- DISCOVER -->
+      <div id="page-discover" class="page">
+        <div class="container wide" style="padding-top:40px;">
+          <div class="section-header">
+            <h2>Discover Study Groups</h2>
+            <button class="btn-primary" onclick="openCreateGroup()">Create Group</button>
+          </div>
+          <!-- Program Category Filter -->
+          <div class="program-filter-bar">
+            <span class="filter-label">PROGRAM:</span>
+            <div id="filter-program-chips" class="filter-chips"></div>
+          </div>
+          <div class="filter-row" id="filter-subject"></div>
+          <div class="filter-row" id="filter-mode"></div>
+          <div class="filter-row" id="filter-year"></div>
+          <div class="result-count" id="result-count"></div>
+          <div class="groups-grid" id="discover-groups"></div>
+        </div>
+      </div>
+
+      <!-- MY GROUPS -->
+      <div id="page-mygroups" class="page">
+        <div class="container" style="padding-top:40px;">
+          <div class="section-header">
+            <h2>My Groups</h2>
+            <button class="btn-primary" onclick="openCreateGroup()">Create Group</button>
+          </div>
+          <div class="groups-grid" id="my-groups-grid"></div>
+          <div id="my-groups-empty" class="empty-state hidden">
+            <p>You haven't joined any groups yet.</p>
+            <button class="btn-primary" onclick="setPage('discover')">Discover Groups</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SESSIONS -->
+      <div id="page-sessions" class="page">
+        <div class="container" style="padding-top:40px;">
+          <div class="section-header">
+            <h2>Study Sessions</h2>
+            <button class="btn-primary" onclick="openScheduleSession()">Schedule Session</button>
+          </div>
+          <div class="sessions-list" id="sessions-list"></div>
+          <div id="sessions-empty" class="empty-state hidden">
+            <p>No sessions scheduled yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAT -->
+      <div id="page-chat" class="page">
+        <div class="container chat-layout" style="padding-top:40px;">
+          <div class="chat-sidebar">
+            <div class="sidebar-label">Groups</div>
+            <div id="chat-group-list"></div>
+            <div id="chat-sidebar-empty" class="muted small hidden">Join a group to chat</div>
+          </div>
+          <div class="chat-window card">
+            <div class="chat-header" id="chat-header"></div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-row">
+              <input type="text" id="chat-input" placeholder="Type a message..." />
+              <button class="btn-primary" onclick="sendChat()">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       MODALS
+  ══════════════════════════════════════════════════════ -->
+
+  <!-- CREATE GROUP MODAL -->
+  <div id="modal-create-group" class="modal-overlay hidden" onclick="closeModalOnOverlay(event,'modal-create-group')">
+    <div class="modal">
+      <h3>Create a Study Group</h3>
+      <div class="form-group">
+        <label>Group Name *</label>
+        <input type="text" id="cg-name" placeholder="e.g. CCQUAMET – Quantitative Methods" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Course Code *</label>
+          <input type="text" id="cg-course" placeholder="e.g. CCQUAMET" />
+        </div>
+        <div class="form-group">
+          <label>Year Level</label>
+          <select id="cg-year">
+            <option>1st Year</option><option>2nd Year</option>
+            <option>3rd Year</option><option>4th Year</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Subject Category</label>
+          <select id="cg-subject">
+            <option value="">— Select category —</option>
+            <option>Computer Science</option>
+            <option>Information Technology</option>
+            <option>Web Dev</option>
+            <option>Mathematics</option>
+            <option>Quantitative</option>
+            <option>Natural Sciences</option>
+            <option>Engineering</option>
+            <option>Business &amp; Finance</option>
+            <option>Marketing</option>
+            <option>Accountancy</option>
+            <option>Nursing &amp; Health</option>
+            <option>Architecture &amp; Design</option>
+            <option>Education</option>
+            <option>Communication</option>
+            <option>Law</option>
+            <option>Rizal</option>
+            <option>Nationalian</option>
+            <option>General Education</option>
+            <option>Others</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Max Members</label>
+          <input type="number" id="cg-max" value="6" min="2" max="20" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Program Category</label>
+        <select id="cg-program-category">
+          <option value="All">Open to All Programs</option>
+          <option value="CCIT">College of Computing &amp; IT</option>
+          <option value="Engineering">College of Engineering</option>
+          <option value="Business">College of Business &amp; Accountancy</option>
+          <option value="Tourism">College of Tourism &amp; Hospitality</option>
+          <option value="Health">College of Health Sciences</option>
+          <option value="Arts">College of Arts &amp; Sciences</option>
+          <option value="Education">College of Education</option>
+          <option value="Architecture">College of Architecture &amp; Fine Arts</option>
+          <option value="Law">College of Law</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Study Topic</label>
+        <input type="text" id="cg-topic" placeholder="e.g. Integration by Parts" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Schedule Date</label>
+          <input type="date" id="cg-schedule-date" />
+        </div>
+        <div class="form-group">
+          <label>Start Time</label>
+          <input type="time" id="cg-time-start" value="17:00" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Mode</label>
+          <select id="cg-mode">
+            <option>Virtual</option>
+            <option>In-Person</option>
+          </select>
+        </div>
+      </div>
+      <!-- Tags: multi-select checkboxes + Others -->
+      <div class="form-group">
+        <label>Tags</label>
+        <div class="tag-picker" id="cg-tag-picker">
+          <label class="tag-check"><input type="checkbox" value="Math" /> Math</label>
+          <label class="tag-check"><input type="checkbox" value="Programming" /> Programming</label>
+          <label class="tag-check"><input type="checkbox" value="Problem-solving" /> Problem-solving</label>
+          <label class="tag-check"><input type="checkbox" value="Data" /> Data</label>
+          <label class="tag-check"><input type="checkbox" value="Research" /> Research</label>
+          <label class="tag-check"><input type="checkbox" value="Design" /> Design</label>
+          <label class="tag-check"><input type="checkbox" value="Finance" /> Finance</label>
+          <label class="tag-check"><input type="checkbox" value="History" /> History</label>
+          <label class="tag-check"><input type="checkbox" value="Science" /> Science</label>
+          <label class="tag-check"><input type="checkbox" value="Writing" /> Writing</label>
+          <label class="tag-check tag-others-check"><input type="checkbox" value="__others__" id="cg-tag-others-chk" onchange="toggleOthersInput()" /> Others…</label>
+        </div>
+        <input type="text" id="cg-tag-others-input" class="hidden" placeholder="Type custom tags, comma-separated" style="margin-top:8px;" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('modal-create-group')">Cancel</button>
+        <button class="btn-primary" onclick="createGroup()">Create Group</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE SESSION MODAL -->
+  <div id="modal-schedule" class="modal-overlay hidden" onclick="closeModalOnOverlay(event,'modal-schedule')">
+    <div class="modal">
+      <h3>Schedule a Study Session</h3>
+      <div class="form-group">
+        <label>Group</label>
+        <select id="ss-group"></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date" id="ss-date" />
+        </div>
+        <div class="form-group">
+          <label>Time *</label>
+          <input type="time" id="ss-time" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Duration</label>
+        <select id="ss-duration">
+          <option value="1">1 hour</option>
+          <option value="1.5">1.5 hours</option>
+          <option value="2" selected>2 hours</option>
+          <option value="3">3 hours</option>
+          <option value="4">4 hours</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Agenda / Notes</label>
+        <textarea id="ss-notes" rows="3" placeholder="What will you be studying?"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Meeting Link / Location</label>
+        <input type="text" id="ss-link" placeholder="Zoom link or room number" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('modal-schedule')">Cancel</button>
+        <button class="btn-primary" onclick="scheduleSession()">Schedule</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW MODAL -->
+  <div id="modal-review" class="modal-overlay hidden" onclick="closeModalOnOverlay(event,'modal-review')">
+    <div class="modal">
+      <h3>Leave a Review</h3>
+      <p class="muted small" style="margin-bottom:16px">Reviewing: <strong id="review-group-name"></strong></p>
+      <div class="form-group">
+        <label>Your Rating</label>
+        <div class="star-row" id="star-row"></div>
+      </div>
+      <div class="form-group">
+        <label>What did you like?</label>
+        <textarea id="review-text" rows="2" placeholder="Great group for problem solving..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Suggestions</label>
+        <textarea id="review-suggestions" rows="2" placeholder="Could improve scheduling..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Overall Experience</label>
+        <select id="review-experience">
+          <option value="Excellent">Excellent – Highly recommend</option>
+          <option value="Good">Good – Would join again</option>
+          <option value="Average">Average – It was okay</option>
+          <option value="Poor">Poor – Needs improvement</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('modal-review')">Cancel</button>
+        <button class="btn-gold" onclick="submitReview()">Submit Review</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
